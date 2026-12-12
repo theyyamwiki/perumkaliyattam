@@ -155,7 +155,7 @@ const SAMPLE = {
 const SLOTS = [["06:00","ചടങ്ങുകൾ ആരംഭം"],["10:00","തെയ്യക്കോലങ്ങൾ — രാവിലെ"],["13:00","അന്നദാനം"],["17:00","തെയ്യക്കോലങ്ങൾ — വൈകുന്നേരം"],["20:00","സാംസ്കാരിക പരിപാടി"],["22:00","രാത്രി തെയ്യം, സമാപനം"]];
 
 let D = SAMPLE, S = {}, T = [], cur = 1, idx = 0, lastSig = "";
-const DEF = {title:"പെരുങ്കളിയാട്ട മഹോത്സവം",shortTitle:"പെരുങ്കളിയാട്ടം",since:"20 സംവത്സരങ്ങൾക്ക് ശേഷം",kavu:"എടനാട് ശ്രീ തിരുവർക്കാട് ഭഗവതി ക്ഷേത്രം",place:"(കുഞ്ഞിക്കണ്ണങ്ങാട്)",year:"2027",dates:"ജനുവരി 10 · 11 · 12 · 13  |  ധനു 25 – 28",tagline:"ഒന്ന് കുറയെ നാൽപ്പത് തെയ്യങ്ങൾ | കലാസാംസ്കാരിക പരിപാടികൾ | അന്നദാനം",startDate:"2027-01-10",days:4};
+const DEF = {title:"പെരുങ്കളിയാട്ട മഹോത്സവം",shortTitle:"പെരുങ്കളിയാട്ടം",since:"20 സംവത്സരങ്ങൾക്ക് ശേഷം",kavu:"എടനാട് ശ്രീ തിരുവർക്കാട് ഭഗവതി ക്ഷേത്രം",place:"(കുഞ്ഞിക്കണ്ണങ്ങാട്)",year:"2027",dates:"ജനുവരി 10 · 11 · 12 · 13  |  ധനു 25 – 28",tagline:"ഒന്ന് കുറയെ നാൽപ്പത് തെയ്യങ്ങൾ | കലാസാംസ്കാരിക പരിപാടികൾ | അന്നദാനം",startDate:"2027-01-10",days:4,heroImage:"images/hero.jpg"};
 const ND = () => Math.max(1, Math.min(10, +S.days || 4));
 const dayOf = t => Math.min(ND(), Math.max(1, +t.day || 1));
 
@@ -192,8 +192,8 @@ function render(first) {
   else sc.innerHTML = '<div><p style="font:700 1.4rem \'Noto Serif Malayalam\',serif;margin:0 0 6px">ലൈവ് ഉടൻ ആരംഭിക്കും</p><p style="margin:0;color:var(--mut)">സംപ്രേഷണം തുടങ്ങുമ്പോൾ ഇവിടെ കാണാം.</p></div>';
 
   /* today's picture: ഇന്നത്തെ തീയതിയുള്ള വരി, ഇല്ലെങ്കിൽ അവസാന വരി */
-  const td = new Date().toISOString().slice(0,10), tl = (D.Today || []).filter(r => r.image);
-  const tp = tl.find(r => r.date === td) || tl[tl.length - 1];
+  const td = new Date().toISOString().slice(0,10), tdl = (D.Today || []).filter(r => r.image);
+  const tp = tdl.find(r => r.date === td) || tdl[tdl.length - 1];
   $("today").hidden = !tp;
   if (tp) $("today-b").innerHTML = '<img src="' + esc(img(tp.image)) + '" alt="' + esc(tp.caption) + '"><p>' + esc(tp.caption) + '</p>';
 
